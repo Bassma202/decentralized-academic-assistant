@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Interface</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <h1>Student Interface</h1>
+      <p>Ask the AI agent, verify information, and acknowledge announcements with your wallet.</p>
+      <div class="badges">
+        <span class="badge green">MetaMask Identity</span>
+        <span class="badge">RAG Assistant</span>
+        <span class="badge orange">On-chain Proof</span>
+      </div>
+      <div class="nav">
+        <a href="./professor.html">Open Professor Dashboard</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="card hero-card">
+      <h2>Wallet Identity</h2>
+      <p class="small">For the demo, import Hardhat Account #2 in MetaMask to act as Student MF1.</p>
+
+      <button id="connectWallet">Connect MetaMask</button>
+
+      <div class="status-line" id="walletStatus">
+        Wallet not connected.
+      </div>
+
+      <label>Student Wallet Address for RAG</label>
+      <input id="studentAddress" value="0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc" />
+
+      <button id="checkBackend" class="secondary">Check Backend API</button>
+      <pre id="backendOutput">Not checked yet.</pre>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h2>Ask AI/RAG Agent</h2>
+        <p class="small">The assistant retrieves only announcements/documents allowed for your group.</p>
+
+        <label>Question</label>
+        <textarea id="question">When is the blockchain final exam?</textarea>
+
+        <button id="askQuestion">Ask Question</button>
+        <pre id="chatOutput">No question asked yet.</pre>
+      </div>
+
+      <div class="card">
+        <h2>Verify Hash</h2>
+        <p class="small">Compare a provided hash with the blockchain record.</p>
+
+        <label>Type</label>
+        <select id="verifyType">
+          <option value="announcement">announcement</option>
+          <option value="document">document</option>
+        </select>
+
+        <label>ID</label>
+        <input id="verifyId" value="1" />
+
+        <label>Hash</label>
+        <input id="verifyHash" placeholder="0x..." />
+
+        <button id="verifyHashButton">Verify Against Blockchain</button>
+        <pre id="verifyOutput">No verification yet.</pre>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>On-chain Announcements</h2>
+      <p class="small">Load announcements from the blockchain. Then acknowledge one using MetaMask.</p>
+
+      <button id="loadAnnouncements">Load Announcements</button>
+      <div id="announcementList"></div>
+    </section>
+
+    <section class="card">
+      <h2>Acknowledgment Result</h2>
+      <pre id="ackOutput">No acknowledgment yet.</pre>
+    </section>
+
+    <p class="footer-note">A signed transaction is non-repudiable proof that the student acknowledged the announcement.</p>
+  </main>
+
+  <script type="module" src="./student.js"></script>
+</body>
+</html>

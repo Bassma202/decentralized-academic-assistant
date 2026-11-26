@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Professor Dashboard</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <h1>Professor Dashboard</h1>
+      <p>Publish academic announcements and register document hashes on-chain.</p>
+      <div class="badges">
+        <span class="badge green">Blockchain-backed</span>
+        <span class="badge">Node.js API</span>
+        <span class="badge orange">RAG indexed</span>
+      </div>
+      <div class="nav">
+        <a href="./student.html">Open Student Interface</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="card hero-card">
+      <h2>System Status</h2>
+      <p>This page represents the professor/publisher side of the decentralised academic assistant.</p>
+      <button id="checkBackend">Check Backend API</button>
+      <pre id="backendOutput">Not checked yet.</pre>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h2>Publish Announcement</h2>
+        <p class="small">The backend hashes the content, publishes the hash on-chain, and indexes the text in RAG memory.</p>
+
+        <label>Title</label>
+        <input id="announcementTitle" value="Exam Date" />
+
+        <label>Category</label>
+        <select id="announcementCategory">
+          <option value="exam">exam</option>
+          <option value="homework">homework</option>
+          <option value="schedule">schedule</option>
+          <option value="general">general</option>
+        </select>
+
+        <label>Target Group</label>
+        <select id="announcementGroup">
+          <option value="MF1">MF1</option>
+          <option value="MF2">MF2</option>
+          <option value="all">all</option>
+        </select>
+
+        <label>Content</label>
+        <textarea id="announcementContent">The blockchain final exam will take place on Friday at 08:30 in room B204.</textarea>
+
+        <button id="publishAnnouncement">Publish Announcement</button>
+        <pre id="announcementOutput">No announcement published yet.</pre>
+      </div>
+
+      <div class="card">
+        <h2>Upload Document</h2>
+        <p class="small">The file itself stays off-chain. Only its SHA-256 hash is stored on-chain.</p>
+
+        <label>Document Title</label>
+        <input id="documentTitle" value="Exam Guide" />
+
+        <label>Target Group</label>
+        <select id="documentGroup">
+          <option value="all">all</option>
+          <option value="MF1">MF1</option>
+          <option value="MF2">MF2</option>
+        </select>
+
+        <label>File</label>
+        <input id="documentFile" type="file" />
+
+        <button id="uploadDocument">Upload & Register Hash</button>
+        <pre id="documentOutput">No document uploaded yet.</pre>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>On-chain Announcements</h2>
+      <button id="loadAnnouncements">Load Announcements</button>
+      <div id="announcementList"></div>
+    </section>
+
+    <p class="footer-note">Blockchain = source of truth. AI = accessibility layer. Node.js = orchestration.</p>
+  </main>
+
+  <script type="module" src="./professor.js"></script>
+</body>
+</html>
